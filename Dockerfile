@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 go build -o /out/raindrop2rm ./cmd/raindrop2rm
 ## package manager, no OS beyond CA certs -- the smallest attack surface
 ## this can have. Runs as the image's built-in nonroot user
 ## (UID 65532, home /home/nonroot).
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:25ac8f0c3b2334a9eb05452266bd4697864a8c8ef0ef71e5e6480d7f92868329
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 COPY --from=rmapi-builder /out/rmapi /usr/local/bin/rmapi
 COPY --from=app-builder /out/raindrop2rm /usr/local/bin/raindrop2rm
 
